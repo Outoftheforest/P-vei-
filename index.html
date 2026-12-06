@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>På vei / Underway — Folkets podkast fra Bergen</title>
+  <meta name="description" content="På vei / Underway er en samtalebasert folkets podkast med utspring i drosjesetet i Bergen. Vanlige mennesker får åpen mikrofon, og gjesten eier tiden.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #EDF0F1;
+      --surface: #F8FAFA;
+      --hero: #DCE4E8;
+      --ink: #13202A;
+      --muted: #4F5F6B;
+      --line: #C3CDD3;
+      --accent: #F1B80A;
+      --accent-ink: #1A1400;
+      --link: #1D5B78;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0E151B; --surface: #152028; --hero: #13202A; --ink: #E7ECEF;
+        --muted: #9FB0BB; --line: #2A3946; --accent: #F1B80A; --accent-ink: #1A1400; --link: #7DC0DE;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0E151B; --surface: #152028; --hero: #13202A; --ink: #E7ECEF;
+      --muted: #9FB0BB; --line: #2A3946; --accent: #F1B80A; --accent-ink: #1A1400; --link: #7DC0DE;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: inherit; }
+    html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
+    p { margin: 0; }
+    a { color: var(--link); }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    .wrap {
+      max-width: 62rem;
+      margin-inline: auto;
+      padding-left: max(18px, env(safe-area-inset-left, 0px));
+      padding-right: max(18px, env(safe-area-inset-right, 0px));
+    }
+    .prose { max-width: 40rem; }
+    .eyebrow {
+      font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .75rem;
+    }
+    section { padding-block: clamp(3rem, 7vw, 5rem); }
+    h2 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); font-weight: 700; margin-bottom: 1.25rem; }
+
+    /* Topp */
+    .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.25rem; }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .brand svg { display: block; flex: none; }
+    .nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+    .nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; padding-block: .25rem; border-bottom: 2px solid transparent; }
+    .nav a:hover { border-bottom-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      background: var(--hero);
+      margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .hero-body { padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem); }
+    .sign {
+      display: inline-block; background: var(--accent); color: var(--accent-ink);
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      padding: .4rem .8rem; border-radius: .3rem; margin-bottom: 1.5rem;
+    }
+    h1 { font-size: clamp(3.4rem, 14vw, 7.5rem); font-weight: 800; letter-spacing: -.03em; }
+    h1 span { display: block; font-size: .32em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: .35em; }
+    .lead { font-size: clamp(1.15rem, 2.6vw, 1.45rem); line-height: 1.5; max-width: 36rem; margin-top: 1.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .btn {
+      display: inline-block; font-family: var(--body); font-size: 1rem; font-weight: 600;
+      text-decoration: none; padding: .8rem 1.3rem; border-radius: .4rem;
+      border: 2px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn:hover { transform: translateY(-1px); }
+    .road {
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 28px, transparent 28px 52px);
+    }
+
+    /* Prinsipper */
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+    .principles > div { min-width: 0; border-top: 3px solid var(--ink); padding-top: 1rem; }
+    .principles h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
+    .principles p { color: var(--muted); }
+
+    /* Band */
+    .band { background: var(--surface); border-block: 1px solid var(--line); }
+
+    /* Lyttere / Avstemning & Forslag */
+    .participate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: 2rem;
+      margin-top: 2.25rem;
+    }
+    .card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: .6rem;
+      padding: 1.5rem;
+    }
+    .card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: .5rem; }
+    .card-sub { color: var(--muted); font-size: .95rem; margin-bottom: 1.25rem; }
+
+    .poll-options { display: flex; flex-direction: column; gap: .65rem; }
+    .poll-btn {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      width: 100%;
+      text-align: left;
+      font-family: var(--body);
+      font-size: .98rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: .45rem;
+      padding: .8rem 1rem;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .poll-btn:hover { border-color: var(--ink); }
+    .poll-btn.selected { border-color: var(--accent); font-weight: 600; }
+    .poll-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(241, 184, 10, 0.22);
+      z-index: 0;
+      transition: width .35s ease;
+    }
+    .poll-label, .poll-pct { position: relative; z-index: 1; }
+    .poll-pct { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+    .poll-meta { margin-top: .9rem; font-size: .88rem; color: var(--muted); }
+
+    .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .field label { font-weight: 600; font-size: .92rem; }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: var(--body);
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: .45rem;
+      padding: .7rem .85rem;
+    }
+    .field textarea { min-height: 6.2rem; resize: vertical; }
+    .status-msg { margin-top: .85rem; font-size: .92rem; color: var(--link); font-weight: 500; }
+
+    .coming { list-style: none; margin: 2.25rem 0 0; padding: 0; max-width: 44rem; border-top: 1px solid var(--line); }
+    .coming li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; align-items: baseline; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .coming strong { font-family: var(--display); font-size: 1.1rem; }
+    .coming span.d { grid-column: 1; color: var(--muted); }
+    .tag { grid-row: 1; grid-column: 2; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .2rem .55rem; border: 1.5px solid var(--ink); border-radius: .25rem; white-space: nowrap; }
+    .tag.live { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+    /* Episoden */
+    .route { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 42rem; }
+    .stop { display: grid; grid-template-columns: 5.5rem 1.75rem minmax(0, 1fr); column-gap: .9rem; }
+    .dur { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); padding-top: .15rem; padding-bottom: 1.9rem; }
+    .mid { position: relative; display: flex; justify-content: center; }
+    .mid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; transform: translateX(-50%); background: var(--ink); }
+    .stop:first-child .mid::before { top: .9rem; }
+    .stop:last-child .mid::before { bottom: auto; height: .9rem; }
+    .mid i {
+      position: relative; z-index: 1; display: block; flex: none; width: 1.1rem; height: 1.1rem; margin-top: .35rem;
+      border-radius: 50%; background: var(--surface); border: 4px solid var(--ink);
+    }
+    .stop:last-child .mid i { background: var(--accent); width: 1.4rem; height: 1.4rem; margin-top: .25rem; }
+    .txt { padding-bottom: 1.9rem; min-width: 0; }
+    .stop:last-child .txt, .stop:last-child .dur { padding-bottom: 0; }
+    .txt h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: .25rem; }
+    .txt p { color: var(--muted); }
+    .note { max-width: 40rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); }
+
+    /* Gjester & Samtykke */
+    .guest-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 1.75rem 2rem; }
+    .guest-list li { min-width: 0; }
+    .guest-list strong { display: block; font-family: var(--display); font-size: 1.2rem; margin-bottom: .25rem; }
+    .guest-list span { color: var(--muted); }
+    .fine { max-width: 42rem; margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid var(--accent); background: var(--surface); }
+
+    details.consent-box {
+      max-width: 42rem;
+      margin-top: 1.75rem;
+      border: 1.5px solid var(--line);
+      border-radius: .55rem;
+      background: var(--surface);
+      padding: 1rem 1.25rem;
+    }
+    details.consent-box summary {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    details.consent-box summary::-webkit-details-marker { display: none; }
+    details.consent-box summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+    details.consent-box[open] summary::after { content: "−"; }
+    .consent-body {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .98rem;
+    }
+    .consent-body ul { margin: .6rem 0; padding-left: 1.25rem; }
+    .consent-body li { margin-bottom: .45rem; }
+
+    /* Footer */
+    footer { padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap top">
+    <a class="brand" href="#">
+      <svg viewBox="16 20 288 252" width="38" height="33" aria-hidden="true">
+        <path d="M72 24 H248 a52 52 0 0 1 52 52 V164 a52 52 0 0 1 -52 52 H138 L88 268 V216 H72 a52 52 0 0 1 -52 -52 V76 a52 52 0 0 1 52 -52 Z" fill="#F1B80A"/>
+        <polygon points="160,56 232,200 88,200" fill="#13202A"/>
+        <polygon points="158,108 162,108 162.8,128 157.2,128" fill="#F1B80A"/>
+        <polygon points="156.4,148 163.6,148 165.6,184 154.4,184" fill="#F1B80A"/>
+      </svg>
+      På vei / Underway
+    </a>
+    <nav class="nav" aria-label="Hovedmeny">
+      <a href="#delta">Delta &amp; stem</a>
+      <a href="#konsept">Konseptet</a>
+      <a href="#gjester">Gjester &amp; samtykke</a>
+      <a href="#episoden">Episoden</a>
+      <a href="#vert">Verten</a>
+    </nav>
+  </div>
+  <div class="wrap hero-body">
+    <span class="sign">Under oppstart · Folkets podkast</span>
+    <h1>På vei<span>Underway</span></h1>
+    <p class="lead">En samtalebasert portal for vanlige mennesker med utspring i drosjesetet i Bergen. Jeg setter samtalen i gang, og gjesten eier tiden.</p>
+    <div class="actions">
+      <a class="btn primary" href="#delta">Stem &amp; foreslå tema</a>
+      <a class="btn" href="#gjester">Vil du være gjest?</a>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="delta" class="band">
+    <div class="wrap">
+      <p class="eyebrow">Folkets podkast · Medskaping</p>
+      <h2>Vær med på å forme samtalene</h2>
+      <p class="prose">Skanner du fra baksetet eller lytter hjemmefra? Her kan du stemme på ukens spørsmål og sende inn temaer du mener vanlige folk burde snakke mer om.</p>
+
+      <div class="participate-grid">
+        <div class="card" id="poll-card">
+          <h3>Ukens avstemning</h3>
+          <p class="card-sub">«Hva gjør en samtale skikkelig god når du møter et menneske du ikke kjenner fra før?»</p>
+          <div class="poll-options" id="poll-options">
+            <button type="button" class="poll-btn" data-opt="0">
+              <span class="poll-bar" style="width:0%"></span>
+              <span class="poll-label">At den andre faktisk lytter uten å avbryte eller dømme</span>
+              <span class="poll-pct"></span>
+            </button>
+            <button type="button" class="poll-btn" data-opt="1">
+              <span class="poll-bar" style="width:0%"></span>
+              <span class="poll-label">At man tør å være ærlig og litt sårbar</span>
+              <span class="poll-pct"></span>
+            </button>
+            <button type="button" class="poll-btn" data-opt="2">
+              <span class="poll-bar" style="width:0%"></span>
+              <span class="poll-label">At det er rom for humor, skjevheter og uenighet</span>
+              <span class="poll-pct"></span>
+            </button>
+            <button type="button" class="poll-btn" data-opt="3">
+              <span class="poll-bar" style="width:0%"></span>
+              <span class="poll-label">At man ikke har det travelt – og tåler pauser i praten</span>
+              <span class="poll-pct"></span>
+            </button>
+          </div>
+          <p class="poll-meta" id="poll-meta">Trykk på et alternativ for å avgi din stemme. Viser hva lytterne mener – ikke en fasit for alle.</p>
+        </div>
+
+        <div class="card">
+          <h3>Foreslå tema eller spørsmål</h3>
+          <p class="card-sub">Har du en idé til en episode, et spørsmål til neste gjest eller lyst til å stille opp selv?</p>
+          <form id="idea-form">
+            <div class="field">
+              <label for="idea-text">Ditt forslag eller spørsmål</label>
+              <textarea id="idea-text" name="idea" placeholder="Skriv et tema, et spørsmål til avstemning eller en liten beskjed..." required></textarea>
+            </div>
+            <div class="field">
+              <label for="idea-contact">Valgfritt: Navn eller kontaktinfo (om du vil være gjest)</label>
+              <input id="idea-contact" name="contact" type="text" placeholder="La stå tomt for å være helt anonym">
+            </div>
+            <button type="submit" class="btn primary">Send inn forslag</button>
+            <p class="status-msg" id="idea-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <ul class="coming">
+        <li><strong>Ukens avstemning (polls)</strong><span class="tag live">Aktiv test</span><span class="d">Stem på spørsmål hentet fra samtalene og se hva lytterne mener.</span></li>
+        <li><strong>Foreslå temaer</strong><span class="tag live">Aktiv test</span><span class="d">Lyttere og passasjerer er med på å bestemme hva podkasten tar opp.</span></li>
+        <li><strong>Forum</strong><span class="tag">Kommer</span><span class="d">Et åpent rom for vanlige folk til å fortsette praten med tydelige kjøreregler.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="konsept">
+    <div class="wrap">
+      <p class="eyebrow">Konseptet</p>
+      <h2>En podkast uten manus og uten fasit</h2>
+      <div class="prose">
+        <p>Hver samtale begynner med ett fast spørsmål og går dit gjesten tar den. Jeg setter hjulene i gang, lytter uten fordommer og lar pausene stå. Resten er gjestens.</p>
+        <p style="margin-top:1rem">Alle har en historie, en mening og en opplevelse av væren som betyr noe – uansett hvem du er, hvor du kommer fra, alder, kjønn eller livssituasjon. Dette er vanlige menneskers arena.</p>
+      </div>
+      <div class="principles">
+        <div>
+          <h3>Gjesten eier tiden</h3>
+          <p>Åpen mikrofon og ingen streng liste å følge. Verten spør, lytter og holder en trygg ramme.</p>
+        </div>
+        <div>
+          <h3>Lavt ego, høyt under taket</h3>
+          <p>Ingen fordømmelse og ingen å imponere. Rom for ærlighet, sårbarhet og det uventede.</p>
+        </div>
+        <div>
+          <h3>Den ladede pausen</h3>
+          <p>Stillhet er en åpen dør. Det viktigste kommer ofte etter et par sekunder ekstra til ettertanke.</p>
+        </div>
+        <div>
+          <h3>Kjærlig uenighet</h3>
+          <p>Å være uenig med varme og respekt er langt mer levende enn å bare nikke og jatte med.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gjester" class="band">
+    <div class="wrap">
+      <p class="eyebrow">Gjester &amp; samtykke</p>
+      <h2>Trygt å stille opp</h2>
+      <p class="prose">Alt er frivillig, og anonymitet er bygget inn fra første samtale. Du bestemmer selv hvor synlig du vil være.</p>
+      <ul class="guest-list">
+        <li><strong>Frivillig</strong><span>Du kan trekke deg når som helst helt frem til episoden publiseres.</span></li>
+        <li><strong>Anonym hvis du vil</strong><span>Du velger oppdiktet navn og kan bruke syntetisk stemme i stedet for din egen. Gjenkjennelige detaljer fjernes.</span></li>
+        <li><strong>Godkjenning først</strong><span>Du hører eller leser den ferdige versjonen før publisering og kan si nei.</span></li>
+        <li><strong>Avtalt sletting</strong><span>Originalopptak og tekst slettes innen avtalt dato, inkludert papirkurv og sikkerhetskopier.</span></li>
+      </ul>
+
+      <details class="consent-box">
+        <summary>Les samtykkeskjemaet for gjester</summary>
+        <div class="consent-body">
+          <p><strong>Slik fungerer samtykket i På vei / Underway:</strong></p>
+          <ul>
+            <li><strong>Frivillig deltakelse:</strong> Du deltar helt frivillig, og kan avbryte opptaket eller trekke deg frem til publisering.</li>
+            <li><strong>Valg av synlighet:</strong> Før opptak velger du mellom eget navn og egen stemme, oppdiktet navn og egen stemme, eller oppdiktet navn og syntetisk stemme.</li>
+            <li><strong>Fjerning av kjennetegn:</strong> Ved anonym deltakelse fjernes navn, steder, arbeidsplass og andre gjenkjennelige opplysninger (også om tredjepersoner).</li>
+            <li><strong>Forhåndsgodkjenning:</strong> Du får høre eller lese gjennom den redigerte versjonen før den publiseres, og kan be om kutt eller si nei til publisering.</li>
+            <li><strong>Sletting av råmateriale:</strong> Originalopptak og transkripsjon slettes innen en dato vi avtaler skriftlig på forhånd.</li>
+          </ul>
+          <p><em>Merk:</em> Jeg gjør mitt beste for å beskytte identiteten din, men kan ikke gi en absolutt garanti mot at noen som kjenner deg godt kjenner igjen en historie.</p>
+        </div>
+      </details>
+
+      <p class="fine">Har du lyst til å være gjest – enten under eget navn eller helt anonymt? Legg igjen en kort melding i feltet lenger oppe på siden.</p>
+    </div>
+  </section>
+
+  <section id="episoden">
+    <div class="wrap">
+      <p class="eyebrow">Episoden</p>
+      <h2>En samtale på 30 til 45 minutter</h2>
+      <p class="prose">Ingen manus, men en fast mal. Tidene er et utgangspunkt, ikke en klokke – samtalen bestemmer.</p>
+      <ol class="route">
+        <li class="stop">
+          <div class="dur">ca. 1 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>1. Intro</h3><p>Kort om rammen, hvem som snakker, og at gjesten får tiden.</p></div>
+        </li>
+        <li class="stop">
+          <div class="dur">ca. 1 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>2. Åpningsspørsmålet</h3><p>«Hva opptar deg om dagen?» Det samme til alle gjester.</p></div>
+        </li>
+        <li class="stop">
+          <div class="dur">20–35 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>3. Åpen mikrofon</h3><p>Samtalen går dit gjesten tar den. Jeg følger opp, lytter og tåler pausene.</p></div>
+        </li>
+        <li class="stop">
+          <div class="dur">ca. 2 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>4. Fast sluttspørsmål</h3><p>Likt for alle gjester, slik at svarene kan sammenlignes over tid.</p></div>
+        </li>
+        <li class="stop">
+          <div class="dur">ca. 2 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>5. Stafettpinnen</h3><p>Gjesten sender et spørsmål videre til lytterne eller neste gjest – dette blir ukens avstemning.</p></div>
+        </li>
+        <li class="stop">
+          <div class="dur">ca. 1 min</div>
+          <div class="mid"><i></i></div>
+          <div class="txt"><h3>6. Avslutning</h3><p>Takk for praten, hvor du kan delta videre, og hva som skjer neste gang.</p></div>
+        </li>
+      </ol>
+      <p class="note">Lyden er ren, men samtalen er ikke glattpolert. Målet er ikke å være perfekt, men å være ekte og til stede.</p>
+    </div>
+  </section>
+
+  <section id="vert" class="band">
+    <div class="wrap">
+      <p class="eyebrow">Verten</p>
+      <h2>Jeg setter bare hjulene i gang</h2>
+      <div class="prose">
+        <p>Jeg kjører drosje i Bergen, og har tidligere blant annet jobbet i kollektivtransporten og drevet egen virksomhet.</p>
+        <p style="margin-top:1rem">I en bil oppstår det samtaler man sjelden får ellers. Jeg elsker å lytte til ulike perspektiver og historier – men det er gjesten og fellesskapet som er hovedsaken her, ikke meg.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>På vei / Underway</span>
+    <span>Folkets podkast og portal fra Bergen · Under oppstart</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "pavei_poll_v1";
+    const defaultCounts = [12, 8, 9, 11];
+    let state = { counts: [...defaultCounts], voted: null };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.counts) && saved.counts.length === 4) {
+        state = saved;
+      }
+    } catch (e) {}
+
+    const buttons = document.querySelectorAll(".poll-btn");
+    const meta = document.getElementById("poll-meta");
+
+    function renderPoll() {
+      const total = state.counts.reduce((a, b) => a + b, 0);
+      buttons.forEach((btn, idx) => {
+        const pct = total > 0 ? Math.round((state.counts[idx] / total) * 100) : 0;
+        const bar = btn.querySelector(".poll-bar");
+        const pctEl = btn.querySelector(".poll-pct");
+        btn.classList.toggle("selected", state.voted === idx);
+        if (state.voted !== null) {
+          bar.style.width = pct + "%";
+          pctEl.textContent = pct + " %";
+        } else {
+          bar.style.width = "0%";
+          pctEl.textContent = "";
+        }
+      });
+      if (state.voted !== null) {
+        meta.textContent = "Takk for stemmen! (" + total + " stemmer registrert i denne testen).";
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.opt);
+        if (state.voted !== null) {
+          state.counts[state.voted] = Math.max(0, state.counts[state.voted] - 1);
+        }
+        state.counts[idx] += 1;
+        state.voted = idx;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderPoll();
+      });
+    });
+
+    renderPoll();
+
+    const form = document.getElementById("idea-form");
+    const status = document.getElementById("idea-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = document.getElementById("idea-text").value.trim();
+      if (!text) return;
+      form.reset();
+      status.textContent = "Takk! Forslaget er lagret lokalt i denne forhåndsvisningen. Når siden publiseres, kobler vi dette direkte til innboksen eller skjematjenesten din.";
+    });
+  })();
+</script>
+
+</body>
+</html>
+

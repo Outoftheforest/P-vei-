@@ -326,23 +326,7 @@
           <p class="poll-meta" id="poll-meta">Trykk på et alternativ for å avgi din stemme. Viser hva lytterne mener – ikke en fasit for alle.</p>
         </div>
 
-        <div class="card">
-          <h3>Foreslå tema eller spørsmål</h3>
-          <p class="card-sub">Har du en idé til en episode, et spørsmål til neste gjest eller lyst til å stille opp selv?</p>
-          <form id="idea-form">
-            <div class="field">
-              <label for="idea-text">Ditt forslag eller spørsmål</label>
-              <textarea id="idea-text" name="idea" placeholder="Skriv et tema, et spørsmål til avstemning eller en liten beskjed..." required></textarea>
-            </div>
-            <div class="field">
-              <label for="idea-contact">Valgfritt: Navn eller kontaktinfo (om du vil være gjest)</label>
-              <input id="idea-contact" name="contact" type="text" placeholder="La stå tomt for å være helt anonym">
-            </div>
-            <button type="submit" class="btn primary">Send inn forslag</button>
-            <p class="status-msg" id="idea-status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
+        
 
       <ul class="coming">
         <li><strong>Ukens avstemning (polls)</strong><span class="tag live">Aktiv test</span><span class="d">Stem på spørsmål hentet fra samtalene og se hva lytterne mener.</span></li>
@@ -352,6 +336,34 @@
     </div>
   </section>
 
+  <form action="https://formspree.io/f/mvkroroe" method="POST">
+  <label for="type">Hva gjelder meldingen?</label>
+  <select id="type" name="type" required>
+    <option value="" selected disabled>Velg et alternativ</option>
+    <option value="Forslag">Forslag</option>
+    <option value="Gjestemelding">Gjestemelding</option>
+  </select>
+
+  <label for="message">Melding</label>
+  <textarea
+    id="message"
+    name="message"
+    rows="6"
+    required
+  ></textarea>
+
+  <label for="email">E-postadresse (valgfritt, hvis du ønsker svar)</label>
+  <input id="email" type="email" name="email" autocomplete="email">
+
+  <p>
+    Vi bruker meldingen til å behandle forslag og gjestemeldinger.
+    Ikke ta med sensitive personopplysninger. Meldinger lagres i
+    [oppgi lagringstid]. Se personvernerklæringen for mer informasjon.
+  </p>
+
+  <button type="submit">Send melding</button>
+  </form>
+  
   <section id="konsept">
     <div class="wrap">
       <p class="eyebrow">Konseptet</p>
